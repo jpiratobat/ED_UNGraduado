@@ -1,5 +1,6 @@
 package com.UNGraduado.backend.datastructures;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,8 +17,8 @@ import com.UNGraduado.backend.models.Prerrequisito;
  * todas las materias, respetando un limite de materias por semestre.
  *
  * El algoritmo usa las estructuras de datos implementadas en el proyecto
- * (LinkedList y MyQueue) para mantener la lista de adyacencia y la cola de
- * nodos sin prerrequisitos pendientes.
+ * (Graph, LinkedList y MyQueue) para mantener la lista de adyacencia y la
+ * cola de nodos sin prerequisitos pendientes.
  */
 public class KahnSemesterCalculator {
 
@@ -51,19 +52,18 @@ public class KahnSemesterCalculator {
     /**
      * Calcula el numero minimo de semestres que se necesitan para cursar todas
      * las materias respetando el limite de materias por semestre. Si existe un
-     * ciclo en los prerrequisitos, {@code hasCycle} sera verdadero y
+     * ciclo en los prerequisitos, {@code hasCycle} sera verdadero y
      * {@code minSemesters} tomara el valor -1.
      *
      * @param materias               lista de materias del plan.
-     * @param prerrequisitos          relaciones de prerequisito (idPrerequisito -> idMateria).
+     * @param prerequisitos          relaciones de prerequisito (idPrerequisito -> idMateria).
      * @param maxMateriasPorSemestre limite de materias que se pueden cursar en un semestre.
      * @return un {@link SemesterPlan} con la cantidad minima de semestres y el detalle por semestre.
      */
-    @SuppressWarnings("unchecked")
     public SemesterPlan calcularSemestresMinimos(List<Materia> materias, List<Prerrequisito> prerrequisitos,
                                                  int maxMateriasPorSemestre) {
         if (materias == null || prerrequisitos == null) {
-            throw new IllegalArgumentException("Las listas de materias y prerrequisitos no pueden ser nulas.");
+            throw new IllegalArgumentException("Las listas de materias y prerequisitos no pueden ser nulas.");
         }
         if (maxMateriasPorSemestre <= 0) {
             throw new IllegalArgumentException("El maximo de materias por semestre debe ser mayor que cero.");
@@ -83,24 +83,46 @@ public class KahnSemesterCalculator {
             indicePorId.put(materia.getIdMateria(), i);
         }
 
-        // Lista de adyacencia usando la LinkedList implementada en el proyecto.
-        LinkedList<Integer>[] adyacencia = (LinkedList<Integer>[]) new LinkedList<?>[n];
-        for (int i = 0; i < n; i++) {
-            adyacencia[i] = new LinkedList<>();
-        }
+        // Lista de adyacencia usando el grafo custom (dirigido).
+        Graph grafo = new Graph(n, true);
         int[] indegree = new int[n];
+        List<String> referenciasInvalidas = new ArrayList<>();
 
         for (Prerrequisito prerequisito : prerrequisitos) {
-            Integer prereqIndex = indicePorId.get(prerequisito.getPrerrequisito().getIdMateria());
-            Integer materiaIndex = indicePorId.get(prerequisito.getMateria().getIdMateria());
+            Materia prereqMateria = prerequisito.getPrerrequisito();
+            Materia materiaObjetivo = prerequisito.getMateria();
 
-            // Si la relacion hace referencia a una materia fuera de la lista, la ignoramos.
+            Integer prereqId = prereqMateria != null ? prereqMateria.getIdMateria() : null;
+            Integer materiaId = materiaObjetivo != null ? materiaObjetivo.getIdMateria() : null;
+
+            Integer prereqIndex = prereqId != null ? indicePorId.get(prereqId) : null;
+            Integer materiaIndex = materiaId != null ? indicePorId.get(materiaId) : null;
+
+            // Si la relacion hace referencia a una materia fuera de la lista, la registramos para reportar el error.
             if (prereqIndex == null || materiaIndex == null) {
+                StringBuilder detalle = new StringBuilder("prerequisito{materia=")
+                        .append(materiaId)
+                        .append(", prerequisito=")
+                        .append(prereqId)
+                        .append("} faltante: ");
+                if (prereqIndex == null) {
+                    detalle.append("prerequisito");
+                    if (materiaIndex == null) {
+                        detalle.append(" y materia");
+                    }
+                } else if (materiaIndex == null) {
+                    detalle.append("materia");
+                }
+                referenciasInvalidas.add(detalle.toString());
                 continue;
             }
 
-            adyacencia[prereqIndex].pushBack(materiaIndex);
+            grafo.addEdge(prereqIndex, materiaIndex);
             indegree[materiaIndex] += 1;
+        }
+
+        if (!referenciasInvalidas.isEmpty()) {
+            throw new InvalidPrerrequisitoReferenceException(referenciasInvalidas);
         }
 
         MyQueue<Integer> cola = new MyQueueArrayList<>(Math.max(1, n));
@@ -128,7 +150,7 @@ public class KahnSemesterCalculator {
                 procesadas += 1;
                 semestreActual.pushBack(materiasPorIndice[materiaIndex]);
 
-                for (Integer dependiente : adyacencia[materiaIndex]) {
+                for (Integer dependiente : grafo.getNeighbors(materiaIndex)) {
                     indegree[dependiente] -= 1;
                     if (indegree[dependiente] == 0) {
                         cola.enqueue(dependiente);
@@ -140,8 +162,8 @@ public class KahnSemesterCalculator {
         }
 
         boolean tieneCiclo = procesadas < n;
-        int minSemesters = tieneCiclo ? -1 : semestres.size();
-        return new SemesterPlan(minSemesters, semestres, tieneCiclo);
+        int minSemestres = tieneCiclo ? -1 : semestres.size();
+        return new SemesterPlan(minSemestres, semestres, tieneCiclo);
     }
 
     // Extraemos de la cola controlando la excepcion checked de la implementacion.
