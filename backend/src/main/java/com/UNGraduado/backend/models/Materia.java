@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "Materia") //Nombre de la tabla en la base de datos
+@Table(name = "materia") //Nombre de la tabla en la base de datos
 
 public class Materia {
 

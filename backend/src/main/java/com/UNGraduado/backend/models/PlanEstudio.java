@@ -13,7 +13,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "PlanEstudio") //Nombre de la tabla en la base de datos
+@Table(name = "planestudio") //Nombre de la tabla en la base de datos
 public class PlanEstudio {
 
     //Campos de la tabla

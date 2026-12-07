@@ -122,7 +122,7 @@ export function App() {
     setError(null);
 
     try {
-      const data = await apiClient(`/materias/plan/${idPlan}`);
+      const data = await apiClient(`/planes/materias?idPlanEstudio=${idPlan}`);
       setMaterias(data);
     } catch (err) {
       setError(`Error: ${err.message}`);

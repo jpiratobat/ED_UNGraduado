@@ -10,16 +10,16 @@ public class PrerrequisitoId implements Serializable {
     @Column(name = "idMateria", nullable = false)
     private Integer idMateria;
 
-    @Column(name = "idPrerequisito", nullable = false)
-    private Integer idPrerequisito;
+    @Column(name = "idPrerrequisito", nullable = false)
+    private Integer idPrerrequisito;
 
     //Construtores
     public PrerrequisitoId() {
     }
 
-    public PrerrequisitoId(Integer idMateria, Integer idPrerequisito) {
+    public PrerrequisitoId(Integer idMateria, Integer idPrerrequisito) {
         this.idMateria = idMateria;
-        this.idPrerequisito = idPrerequisito;
+        this.idPrerrequisito = idPrerrequisito;
     }
 
     @Override
@@ -27,12 +27,12 @@ public class PrerrequisitoId implements Serializable {
         if (this == o) return true;
         if (!(o instanceof PrerrequisitoId)) return false;
         PrerrequisitoId that = (PrerrequisitoId) o;
-        return Objects.equals(idMateria, that.idMateria) && Objects.equals(idPrerequisito, that.idPrerequisito);
+        return Objects.equals(idMateria, that.idMateria) && Objects.equals(idPrerrequisito, that.idPrerrequisito);
     }
 
     @Override
     public int hashCode() { 
-        return Objects.hash(idMateria, idPrerequisito); 
+        return Objects.hash(idMateria, idPrerrequisito); 
     }
 
     // getters/setters
@@ -44,11 +44,11 @@ public class PrerrequisitoId implements Serializable {
         this.idMateria = idMateria; 
     }
 
-    public Integer getIdPrerequisito() { 
-        return idPrerequisito; 
+    public Integer getIdPrerrequisito() { 
+        return idPrerrequisito; 
     }
 
-    public void setIdPrerequisito(Integer idPrerequisito) { 
-        this.idPrerequisito = idPrerequisito; 
+    public void setIdPrerrequisito(Integer idPrerrequisito) { 
+        this.idPrerrequisito = idPrerrequisito; 
     }
 }

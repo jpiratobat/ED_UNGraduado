@@ -3,32 +3,32 @@ package com.UNGraduado.backend.models;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Prerequisito") //Nombre de la tabla en la base de datos
+@Table(name = "prerrequisito") //Nombre de la tabla en la base de datos
 public class Prerrequisito {
 
     @EmbeddedId
     private PrerrequisitoId id = new PrerrequisitoId();
 
-    // Materia que tiene el prerequisito (la materia objetivo)
+    // Materia que tiene el prerrequisito (la materia objetivo)
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("idMateria")
     @JoinColumn(name = "idMateria", nullable = false)
     private Materia materia;
 
-    // Materia que actúa como prerequisito (la materia requerida)
+    // Materia que actúa como prerrequisito (la materia requerida)
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("idPrerequisito")
-    @JoinColumn(name = "idPrerequisito", nullable = false)
-    private Materia prerequisito;
+    @MapsId("idPrerrequisito")
+    @JoinColumn(name = "idPrerrequisito", nullable = false)
+    private Materia prerrequisito;
 
     //Construtores
     public Prerrequisito() {
     }
 
-    public Prerrequisito(Materia materia, Materia prerequisito) {
+    public Prerrequisito(Materia materia, Materia prerrequisito) {
         this.materia = materia;
-        this.prerequisito = prerequisito;
-        this.id = new PrerrequisitoId(materia.getIdMateria(), prerequisito.getIdMateria());
+        this.prerrequisito = prerrequisito;
+        this.id = new PrerrequisitoId(materia.getIdMateria(), prerrequisito.getIdMateria());
     }
 
     // getters y setters
@@ -48,12 +48,12 @@ public class Prerrequisito {
         this.materia = materia; 
     }
 
-    public Materia getPrerequisito() { 
-        return prerequisito; 
+    public Materia getPrerrequisito() { 
+        return prerrequisito; 
     }
 
-    public void setPrerequisito(Materia prerequisito) { 
-        this.prerequisito = prerequisito; 
+    public void setPrerrequisito(Materia prerrequisito) { 
+        this.prerrequisito = prerrequisito; 
     }
 }
 

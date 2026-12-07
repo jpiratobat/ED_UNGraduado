@@ -3,7 +3,7 @@ package com.UNGraduado.backend.models;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "MateriaPorPlan")
+@Table(name = "materiaporplan")
 public class MateriaPorPlan {
 
     @EmbeddedId

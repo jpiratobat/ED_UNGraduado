@@ -18,7 +18,8 @@ public interface PlanEstudioRepository extends JpaRepository<PlanEstudio, Intege
      */
     
     @Query("""
-            SELECT new com.graduacionunal.backend.dto.MateriaDTO(
+            SELECT new com.UNGraduado.backend.dto.MateriaDTO(
+                m.idMateria,
                 m.nomMateria,
                 m.numCreditos
             )
@@ -31,7 +32,7 @@ public interface PlanEstudioRepository extends JpaRepository<PlanEstudio, Intege
     List<MateriaDTO> obtenerMateriasDePlanEstudio(Integer idPlanEstudio);
     
      @Query("""
-        SELECT new com.graduacionunal.backend.dto.PlanCreditosDTO(
+        SELECT new com.UNGraduado.backend.dto.PlanCreditosDTO(
             p.nomPlan, 
             SUM(m.numCreditos)
         )

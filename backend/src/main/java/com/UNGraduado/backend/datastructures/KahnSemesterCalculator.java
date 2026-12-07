@@ -17,7 +17,7 @@ import com.UNGraduado.backend.models.Prerrequisito;
  *
  * El algoritmo usa las estructuras de datos implementadas en el proyecto
  * (LinkedList y MyQueue) para mantener la lista de adyacencia y la cola de
- * nodos sin prerequisitos pendientes.
+ * nodos sin prerrequisitos pendientes.
  */
 public class KahnSemesterCalculator {
 
@@ -51,19 +51,19 @@ public class KahnSemesterCalculator {
     /**
      * Calcula el numero minimo de semestres que se necesitan para cursar todas
      * las materias respetando el limite de materias por semestre. Si existe un
-     * ciclo en los prerequisitos, {@code hasCycle} sera verdadero y
+     * ciclo en los prerrequisitos, {@code hasCycle} sera verdadero y
      * {@code minSemesters} tomara el valor -1.
      *
      * @param materias               lista de materias del plan.
-     * @param prerequisitos          relaciones de prerequisito (idPrerequisito -> idMateria).
+     * @param prerrequisitos          relaciones de prerequisito (idPrerequisito -> idMateria).
      * @param maxMateriasPorSemestre limite de materias que se pueden cursar en un semestre.
      * @return un {@link SemesterPlan} con la cantidad minima de semestres y el detalle por semestre.
      */
     @SuppressWarnings("unchecked")
-    public SemesterPlan calcularSemestresMinimos(List<Materia> materias, List<Prerrequisito> prerequisitos,
+    public SemesterPlan calcularSemestresMinimos(List<Materia> materias, List<Prerrequisito> prerrequisitos,
                                                  int maxMateriasPorSemestre) {
-        if (materias == null || prerequisitos == null) {
-            throw new IllegalArgumentException("Las listas de materias y prerequisitos no pueden ser nulas.");
+        if (materias == null || prerrequisitos == null) {
+            throw new IllegalArgumentException("Las listas de materias y prerrequisitos no pueden ser nulas.");
         }
         if (maxMateriasPorSemestre <= 0) {
             throw new IllegalArgumentException("El maximo de materias por semestre debe ser mayor que cero.");
@@ -90,8 +90,8 @@ public class KahnSemesterCalculator {
         }
         int[] indegree = new int[n];
 
-        for (Prerrequisito prerequisito : prerequisitos) {
-            Integer prereqIndex = indicePorId.get(prerequisito.getPrerequisito().getIdMateria());
+        for (Prerrequisito prerequisito : prerrequisitos) {
+            Integer prereqIndex = indicePorId.get(prerequisito.getPrerrequisito().getIdMateria());
             Integer materiaIndex = indicePorId.get(prerequisito.getMateria().getIdMateria());
 
             // Si la relacion hace referencia a una materia fuera de la lista, la ignoramos.
