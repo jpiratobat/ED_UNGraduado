@@ -63,4 +63,24 @@ public class PrerrequisitoServiceImpl implements PrerrequisitoService {
     public List<Prerrequisito> listarPorPlan(Integer idPlan) {
         return prerrequisitoRepository.findByPlan(idPlan);
     }
+
+     @Override
+    @Transactional(readOnly = true)
+    public List<Prerrequisito> listarEntrantesPorMateria(Integer idMateria) {
+        validarMateriaExiste(idMateria);
+        return prerrequisitoRepository.findIncomingByMateria(idMateria);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Prerrequisito> listarSalientesPorMateria(Integer idMateria) {
+        validarMateriaExiste(idMateria);
+        return prerrequisitoRepository.findOutgoingByMateria(idMateria);
+    }
+
+    private void validarMateriaExiste(Integer idMateria) {
+        if (!materiaRepository.existsById(idMateria)) {
+            throw new ResourceNotFoundException("Materia no encontrada con id " + idMateria);
+        }
+    }
 }

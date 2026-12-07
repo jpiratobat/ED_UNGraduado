@@ -3,6 +3,7 @@ package com.UNGraduado.backend.services;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
 import com.UNGraduado.backend.models.Materia;
 import com.UNGraduado.backend.repositories.MateriaRepository;
 
@@ -41,6 +42,6 @@ public class MateriaServiceImpl implements MateriaService {
         }
 
         return materia;
-    }
 
+    }
 }

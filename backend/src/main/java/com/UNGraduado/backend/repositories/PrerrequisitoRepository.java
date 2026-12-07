@@ -39,4 +39,22 @@ public interface PrerrequisitoRepository extends JpaRepository<Prerrequisito, Pr
           AND prereqMp.planEstudio.idPlan = :idPlan
         """)
     List<Prerrequisito> findWithinPlan(@Param("idPlan") Integer idPlan);
+
+     @Query("""
+        SELECT p
+        FROM Prerequisito p
+        JOIN FETCH p.materia m
+        JOIN FETCH p.prerequisito prereq
+        WHERE m.idMateria = :idMateria
+        """)
+    List<Prerrequisito> findIncomingByMateria(@Param("idMateria") Integer idMateria);
+
+    @Query("""
+        SELECT p
+        FROM Prerequisito p
+        JOIN FETCH p.materia m
+        JOIN FETCH p.prerequisito prereq
+        WHERE prereq.idMateria = :idMateria
+        """)
+    List<Prerrequisito> findOutgoingByMateria(@Param("idMateria") Integer idMateria);
 }

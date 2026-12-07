@@ -49,6 +49,21 @@ public class PrerrequisitoController {
                 .collect(Collectors.toList());
     }
 
+    @GetMapping("/materia/{idMateria}/entrantes")
+    public List<PrerrequisitoDTO> prerequisitosEntrantes(@PathVariable Integer idMateria) {
+        return prerrequisitoService.listarEntrantesPorMateria(idMateria).stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/materia/{idMateria}/salientes")
+    public List<PrerrequisitoDTO> prerequisitosSalientes(@PathVariable Integer idMateria) {
+        return prerrequisitoService.listarSalientesPorMateria(idMateria).stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+    
+    
     @DeleteMapping("/{idMateria}/{idPrerequisito}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminarPrerequisito(@PathVariable Integer idMateria, @PathVariable Integer idPrerequisito) {
