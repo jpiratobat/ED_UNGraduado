@@ -25,6 +25,17 @@ public class MateriaServiceImpl implements MateriaService {
 
     @Override
     public Materia guardar(Materia materia) {
+        if (materia == null) {
+            throw new IllegalArgumentException("Los datos de la materia son obligatorios.");
+        }
+        if (materia.getNomMateria() == null || materia.getNomMateria().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre de la materia es obligatorio.");
+        }
+        if (materia.getNumCreditos() == null || materia.getNumCreditos() <= 0) {
+            throw new IllegalArgumentException("Los creditos deben ser mayores que cero.");
+        }
+        materia.setNomMateria(materia.getNomMateria().trim());
+        materia.setIdMateria(null);
         return materiaRepository.save(materia);
     }
 

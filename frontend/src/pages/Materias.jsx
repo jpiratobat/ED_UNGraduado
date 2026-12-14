@@ -49,16 +49,24 @@ export default function Materias({ planId }) {
       setNote("Completa el nombre.");
       return;
     }
+    const creditos = Number(newMateria.creditos);
+    if (!Number.isInteger(creditos) || creditos <= 0) {
+      setNote("Los créditos deben ser un número entero mayor que cero.");
+      return;
+    }
     try {
       const res = await fetch(`${API_BASE_URL}/materias`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          nomMateria: newMateria.nombre,
-          numCreditos: Number(newMateria.creditos),
+          nomMateria: newMateria.nombre.trim(),
+          numCreditos: creditos,
         }),
       });
-      if (!res.ok) throw new Error("Error creando materia");
+      if (!res.ok) {
+        const error = await res.json().catch(() => null);
+        throw new Error(error?.message || "Error creando materia");
+      }
       const created = await res.json();
       setNote("Materia creada.");
 
@@ -71,7 +79,7 @@ export default function Materias({ planId }) {
       fetchMaterias();
     } catch (e) {
       console.error(e);
-      setNote("Error al crear/asignar materia.");
+      setNote(e.message || "Error al crear/asignar materia.");
     }
   };
 
